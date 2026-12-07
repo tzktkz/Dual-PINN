@@ -1,0 +1,184 @@
+★ Hausen 边界: Re=1494.9, Pr=7.01, 热进口段=8.9 m (>> L=0.40 m)
+  h_loc: 入口侧 853.6 → 出口侧 280.8 W/(m²·K), 沿程均值 h̄_m(L)=442.7 (旧均匀值 128.75)
+  T_b  : 入口 278.200 K → 出口 279.095 K (Nu_m(L)=12.58)
+热源: Q_heat=3.1250e+05 W/m^3
+
+=== 几何范围诊断 ===
+X: [0.0000, 0.2000] (应 [0, 0.2000])
+Y: [-0.2000, 0.2000] (应 [-0.2000, 0.2000])
+Z: [0.0000, 0.0400] (应 [0, 0.0400])
+
+原始配点分类: 下板内=1110, 上板内=119(+2000补), 管壁=10760, 下板边界=1238, 上板边界=714, 界面=844
+  下板外边界各面点数:
+    x=0: 239, x=W: 223, y=-L/2(入口): 97, y=+L/2(出口): 97, z=0: 829
+
+[加密] 管壁:     10760 → 12260  (+1500，y 覆盖全长)
+[加密] 下板边界: 2774  (+1536)
+[加密] 下板内部: 1110 → 2110  (+1000)
+[加密] 总点数:   14557 → 18593
+
+预计算完整 FEM 温度场（Hausen 边界，评估 + 伪监督数据源）...
+  FEM(Hausen): 均值=295.29 K, 极差=68.37 K
+  （对照：Abaqus Job-Hausen T_max=347.5 K, T_min=278.7 K）
+
+1D 上板(Hausen h̄_m): h_eff,upper=65.0 W/(m²·K), T_interface=356.27 K, T_top=356.76 K
+  （均匀 h 时代对照：h_eff,upper≈60, T_interface≈362.5 K）
+
+弱监督锚点: 500 个, 温度范围 322.41–345.17 K（1D 对照均值 356.71 K，偏高 16.5 K）
+
+提取伪监督数据（Hausen FEM）...
+  L19 管壁锚点: 8 个沿程站位(±5 mm)共 2140 个点（向入口侧加密，F3 插值）
+    站位 yd=0.00 m:  180 点, T∈[276.97, 290.48] K
+    站位 yd=0.02 m:  273 点, T∈[277.84, 303.08] K
+    站位 yd=0.05 m:  273 点, T∈[277.98, 305.81] K
+    站位 yd=0.10 m:  209 点, T∈[276.97, 315.41] K
+    站位 yd=0.20 m:  542 点, T∈[278.31, 330.69] K
+    站位 yd=0.30 m:  211 点, T∈[278.44, 320.10] K
+    站位 yd=0.38 m:  272 点, T∈[279.14, 319.52] K
+    站位 yd=0.40 m:  180 点, T∈[280.31, 315.64] K
+  L20 外边界热电偶: 1238 个原始网格节点（加密点 1536 个无监督）
+  外边界 5 个面热电偶统计:
+    x=0:     n= 239, T∈[277.43, 304.76] K, mean=286.37 K
+    x=W:     n= 223, T∈[277.59, 304.39] K, mean=284.53 K
+    y=-L/2(入口): n=  97, T∈[280.18, 315.01] K, mean=292.75 K
+    y=+L/2(出口): n=  97, T∈[282.87, 320.05] K, mean=297.39 K
+    z=0:     n= 602, T∈[277.22, 304.45] K, mean=286.97 K
+  管壁伪监督: 范围 276.97–330.69 K, 均值 288.11 K
+  外边界伪监督: 范围 277.22–320.05 K, 均值 287.68 K
+
+归一化参数: T_center=328.15 K, T_half=50.00 K
+
+清洗后索引: 下板内=2110, 上板内=119, 管壁=12260(锚点2140), 下板边界=2774, 上板边界=714, 界面=844
+★ 外边界热电偶: 1238 个原始节点（加密点 1536 个无监督）
+  [calc_theta_L] R_ext=0.6250, R_plate=0.2500, R_pipe=0.0211, R_total=0.8961 → θ_L=0.3026
+★ 下板参考温度: T_intf=340.19 K, T_cool=278.15 K, θ_L=0.36 → T_L_ref=300.33 K
+★ 管壁 Robin: h(y)∈[275, 2298] W/(m²·K), T_b(y)∈[278.15, 279.14] K
+使用 GPU 加速...
+
+===== 调试检查 =====
+[维度] XYZ_int_L: [18 2110], XYZ_int_U: [8 2119]
+[伪监督] T_pipe(锚点)=2140, T_ext=1238, n_ext_orig=1238
+=====================
+
+
+===== Ep1 详细损失 =====
+  L_pde_L        = 7.3973e-05
+  L_pde_U        = 9.9289e-01
+  L_pipe_L       = 1.4097e+00
+  L_outer_L      = 8.3804e-01
+  L_outer_U      = 4.9332e+00
+  L_intf         = 2.1599e+00
+  L_tc           = 7.1996e-01
+  L_flux         = 1.4400e+00
+  L_upvar        = 4.4635e-02
+  L_grad_pen     = 3.6820e-02
+  L_mono         = 1.4309e-02
+  L_tlb          = 3.3603e-02
+  L_tL_ref       = 1.7627e-01
+  L_res_L        = 3.4477e-01
+  L_outer_temp_L = 1.2625e-01
+  L_guide_U      = 1.0000e-06
+  L_weak         = 1.5087e-01
+  L_sym          = 9.5204e-01
+  T_mean_L       = 3.0386e+02
+  T_mean_U       = 3.4027e+02
+  L_int_temp_L   = 4.7312e-02
+  L_pipe_data    = 8.9449e-01
+  L_outer_data   = 6.6985e-01
+=========================
+
+Ep   100 | LR=3.00e-05 | Loss=3.3587e+03 | PDE_L=1.186e-04 | Pipe=1.258e+00 | PipeD=7.355e-01 | OutD=6.364e-01 | Intf=1.002e+00 | OutTemp=2.178e-01 | Sym=7.089e-01 | Weak=3.999e-02 | ResL=2.068e-01 | TL=300.42 | TU=341.26
+Ep   200 | LR=6.00e-05 | Loss=3.0155e+03 | PDE_L=1.108e-04 | Pipe=1.080e+00 | PipeD=5.786e-01 | OutD=4.435e-01 | Intf=1.100e+00 | OutTemp=3.034e-01 | Sym=2.091e-01 | Weak=3.407e-02 | ResL=4.323e-01 | TL=300.34 | TU=341.24
+Ep   300 | LR=9.00e-05 | Loss=2.9673e+03 | PDE_L=1.219e-04 | Pipe=8.986e-01 | PipeD=4.730e-01 | OutD=3.044e-01 | Intf=1.154e+00 | OutTemp=4.326e-01 | Sym=1.746e-01 | Weak=3.293e-02 | ResL=6.783e-01 | TL=300.36 | TU=341.27
+Ep   400 | LR=1.20e-04 | Loss=3.1660e+03 | PDE_L=1.532e-04 | Pipe=8.054e-01 | PipeD=4.381e-01 | OutD=2.509e-01 | Intf=1.457e+00 | OutTemp=4.844e-01 | Sym=1.524e-01 | Weak=3.403e-02 | ResL=7.652e-01 | TL=300.24 | TU=341.45
+Ep   500 | LR=1.50e-04 | Loss=3.3381e+03 | PDE_L=2.009e-04 | Pipe=7.739e-01 | PipeD=4.185e-01 | OutD=2.345e-01 | Intf=1.260e+00 | OutTemp=4.969e-01 | Sym=1.297e-01 | Weak=3.236e-02 | ResL=7.983e-01 | TL=300.25 | TU=341.29
+  → 已保存 Snapshot_Epoch0500.mat
+Ep   600 | LR=1.49e-04 | Loss=3.5800e+03 | PDE_L=2.473e-04 | Pipe=7.639e-01 | PipeD=4.076e-01 | OutD=2.281e-01 | Intf=1.388e+00 | OutTemp=5.008e-01 | Sym=1.101e-01 | Weak=3.355e-02 | ResL=8.201e-01 | TL=300.43 | TU=341.24
+Ep   700 | LR=1.48e-04 | Loss=3.8785e+03 | PDE_L=2.925e-04 | Pipe=7.564e-01 | PipeD=3.978e-01 | OutD=2.232e-01 | Intf=1.609e+00 | OutTemp=5.050e-01 | Sym=9.931e-02 | Weak=3.420e-02 | ResL=8.309e-01 | TL=300.48 | TU=341.45
+Ep   800 | LR=1.45e-04 | Loss=4.0440e+03 | PDE_L=3.323e-04 | Pipe=7.487e-01 | PipeD=3.876e-01 | OutD=2.181e-01 | Intf=1.359e+00 | OutTemp=5.101e-01 | Sym=9.444e-02 | Weak=3.225e-02 | ResL=8.366e-01 | TL=300.45 | TU=341.28
+Ep   900 | LR=1.41e-04 | Loss=4.2888e+03 | PDE_L=3.666e-04 | Pipe=7.367e-01 | PipeD=3.744e-01 | OutD=2.127e-01 | Intf=1.468e+00 | OutTemp=5.178e-01 | Sym=9.249e-02 | Weak=3.313e-02 | ResL=8.371e-01 | TL=300.21 | TU=341.25
+Ep  1000 | LR=1.37e-04 | Loss=4.4492e+03 | PDE_L=3.884e-04 | Pipe=7.364e-01 | PipeD=3.707e-01 | OutD=2.099e-01 | Intf=1.626e+00 | OutTemp=5.186e-01 | Sym=9.013e-02 | Weak=3.363e-02 | ResL=8.446e-01 | TL=300.38 | TU=341.42
+  → 已保存 Snapshot_Epoch1000.mat
+Ep  1100 | LR=1.31e-04 | Loss=4.6612e+03 | PDE_L=4.086e-04 | Pipe=7.293e-01 | PipeD=3.618e-01 | OutD=2.061e-01 | Intf=1.385e+00 | OutTemp=5.236e-01 | Sym=8.964e-02 | Weak=3.234e-02 | ResL=8.468e-01 | TL=300.28 | TU=341.28
+Ep  1200 | LR=1.25e-04 | Loss=4.8868e+03 | PDE_L=4.219e-04 | Pipe=7.283e-01 | PipeD=3.580e-01 | OutD=2.038e-01 | Intf=1.414e+00 | OutTemp=5.247e-01 | Sym=8.842e-02 | Weak=3.289e-02 | ResL=8.524e-01 | TL=300.38 | TU=341.25
+Ep  1300 | LR=1.18e-04 | Loss=5.2036e+03 | PDE_L=4.336e-04 | Pipe=7.208e-01 | PipeD=3.493e-01 | OutD=2.006e-01 | Intf=1.533e+00 | OutTemp=5.299e-01 | Sym=8.822e-02 | Weak=3.318e-02 | ResL=8.529e-01 | TL=300.23 | TU=341.24
+Ep  1400 | LR=1.10e-04 | Loss=5.3540e+03 | PDE_L=4.391e-04 | Pipe=7.221e-01 | PipeD=3.479e-01 | OutD=1.992e-01 | Intf=1.477e+00 | OutTemp=5.293e-01 | Sym=8.627e-02 | Weak=3.226e-02 | ResL=8.583e-01 | TL=300.39 | TU=341.34
+Ep  1500 | LR=1.02e-04 | Loss=5.6547e+03 | PDE_L=4.447e-04 | Pipe=7.206e-01 | PipeD=3.443e-01 | OutD=1.975e-01 | Intf=1.559e+00 | OutTemp=5.306e-01 | Sym=8.535e-02 | Weak=3.249e-02 | ResL=8.615e-01 | TL=300.43 | TU=341.35
+  → 已保存 Snapshot_Epoch1500.mat
+Ep  1600 | LR=9.31e-05 | Loss=5.5359e+03 | PDE_L=4.500e-04 | Pipe=7.150e-01 | PipeD=3.379e-01 | OutD=1.952e-01 | Intf=1.524e+00 | OutTemp=5.343e-01 | Sym=8.465e-02 | Weak=3.268e-02 | ResL=8.617e-01 | TL=300.31 | TU=341.36
+Ep  1700 | LR=8.44e-05 | Loss=5.5235e+03 | PDE_L=4.525e-04 | Pipe=7.147e-01 | PipeD=3.360e-01 | OutD=1.941e-01 | Intf=1.390e+00 | OutTemp=5.347e-01 | Sym=8.388e-02 | Weak=3.237e-02 | ResL=8.644e-01 | TL=300.37 | TU=341.28
+Ep  1800 | LR=7.56e-05 | Loss=5.5741e+03 | PDE_L=4.559e-04 | Pipe=7.099e-01 | PipeD=3.307e-01 | OutD=1.924e-01 | Intf=1.433e+00 | OutTemp=5.379e-01 | Sym=8.332e-02 | Weak=3.235e-02 | ResL=8.641e-01 | TL=300.26 | TU=341.33
+Ep  1900 | LR=6.69e-05 | Loss=5.5171e+03 | PDE_L=4.578e-04 | Pipe=7.094e-01 | PipeD=3.291e-01 | OutD=1.916e-01 | Intf=1.463e+00 | OutTemp=5.382e-01 | Sym=8.275e-02 | Weak=3.257e-02 | ResL=8.659e-01 | TL=300.29 | TU=341.27
+Ep  2000 | LR=5.84e-05 | Loss=5.4720e+03 | PDE_L=4.592e-04 | Pipe=7.088e-01 | PipeD=3.276e-01 | OutD=1.909e-01 | Intf=1.458e+00 | OutTemp=5.386e-01 | Sym=8.218e-02 | Weak=3.228e-02 | ResL=8.673e-01 | TL=300.32 | TU=341.32
+  → 已保存 Snapshot_Epoch2000.mat
+Ep  2100 | LR=5.02e-05 | Loss=5.4607e+03 | PDE_L=4.608e-04 | Pipe=7.078e-01 | PipeD=3.259e-01 | OutD=1.902e-01 | Intf=1.412e+00 | OutTemp=5.392e-01 | Sym=8.180e-02 | Weak=3.231e-02 | ResL=8.682e-01 | TL=300.32 | TU=341.29
+Ep  2200 | LR=4.25e-05 | Loss=5.5004e+03 | PDE_L=4.616e-04 | Pipe=7.087e-01 | PipeD=3.258e-01 | OutD=1.899e-01 | Intf=1.450e+00 | OutTemp=5.386e-01 | Sym=8.137e-02 | Weak=3.232e-02 | ResL=8.699e-01 | TL=300.38 | TU=341.32
+Ep  2300 | LR=3.54e-05 | Loss=5.4796e+03 | PDE_L=4.626e-04 | Pipe=7.079e-01 | PipeD=3.246e-01 | OutD=1.894e-01 | Intf=1.385e+00 | OutTemp=5.391e-01 | Sym=8.102e-02 | Weak=3.231e-02 | ResL=8.703e-01 | TL=300.37 | TU=341.29
+Ep  2400 | LR=2.90e-05 | Loss=5.4484e+03 | PDE_L=4.636e-04 | Pipe=7.069e-01 | PipeD=3.232e-01 | OutD=1.890e-01 | Intf=1.401e+00 | OutTemp=5.398e-01 | Sym=8.076e-02 | Weak=3.229e-02 | ResL=8.705e-01 | TL=300.35 | TU=341.31
+Ep  2500 | LR=2.34e-05 | Loss=5.4357e+03 | PDE_L=4.646e-04 | Pipe=7.055e-01 | PipeD=3.217e-01 | OutD=1.886e-01 | Intf=1.392e+00 | OutTemp=5.407e-01 | Sym=8.058e-02 | Weak=3.234e-02 | ResL=8.703e-01 | TL=300.32 | TU=341.29
+  → 已保存 Snapshot_Epoch2500.mat
+Ep  2600 | LR=1.87e-05 | Loss=5.4122e+03 | PDE_L=4.652e-04 | Pipe=7.055e-01 | PipeD=3.214e-01 | OutD=1.884e-01 | Intf=1.376e+00 | OutTemp=5.407e-01 | Sym=8.040e-02 | Weak=3.230e-02 | ResL=8.707e-01 | TL=300.33 | TU=341.30
+Ep  2700 | LR=1.49e-05 | Loss=5.4327e+03 | PDE_L=4.656e-04 | Pipe=7.056e-01 | PipeD=3.213e-01 | OutD=1.883e-01 | Intf=1.397e+00 | OutTemp=5.405e-01 | Sym=8.025e-02 | Weak=3.229e-02 | ResL=8.712e-01 | TL=300.35 | TU=341.31
+Ep  2800 | LR=1.22e-05 | Loss=5.4279e+03 | PDE_L=4.662e-04 | Pipe=7.047e-01 | PipeD=3.203e-01 | OutD=1.880e-01 | Intf=1.408e+00 | OutTemp=5.411e-01 | Sym=8.015e-02 | Weak=3.229e-02 | ResL=8.710e-01 | TL=300.32 | TU=341.31
+Ep  2900 | LR=1.06e-05 | Loss=5.4080e+03 | PDE_L=4.665e-04 | Pipe=7.048e-01 | PipeD=3.203e-01 | OutD=1.879e-01 | Intf=1.393e+00 | OutTemp=5.410e-01 | Sym=8.006e-02 | Weak=3.233e-02 | ResL=8.713e-01 | TL=300.33 | TU=341.29
+Ep  3000 | LR=1.00e-05 | Loss=5.4061e+03 | PDE_L=4.668e-04 | Pipe=7.047e-01 | PipeD=3.200e-01 | OutD=1.878e-01 | Intf=1.384e+00 | OutTemp=5.411e-01 | Sym=7.997e-02 | Weak=3.229e-02 | ResL=8.714e-01 | TL=300.34 | TU=341.30
+  → 已保存 Snapshot_Epoch3000.mat
+
+★ 纯训练耗时: 3028.4 s = 50.5 min（3000 epoch，1.009 s/epoch）
+
+★ 全流程总耗时: 3058.6 s（含配点生成 + FEM(Hausen) 预计算 + 训练 + 存盘）
+★ Hausen: Re=1494.9, Pr=7.01, h̄_m(L)=442.7 W/(m²·K)
+计算 FEM (Hausen)...
+  FEM(Hausen): 均值=295.29 K, 极差=68.37 K (对照 Abaqus: T_max=347.5, T_min=278.7)
+  FEM 下板内点均值（对照训练打印的 T_L_ref，差 >1–2 K 时再调 δ）: 304.26 K
+加载 Snapshot_Epoch3000.mat ...
+★ T_intf=340.19, z_min_L=0.0050, z_max_L=0.9950
+
+=== 分区域误差（原始网格，vs Hausen FEM） ===
+  整体:      mean=4.1817, median=2.9078, max=24.5020 K
+  下板内点:   5.5133 K
+  下板管壁:   4.4360 K
+  下板外边界: 2.6366 K
+  界面:       2.8665 K
+  上板外边界: 2.2791 K
+  上板内点:   2.3164 K
+
+  ★ 误差最大值定位:
+     值        = 24.5020 K
+     坐标      = (X=0.1501, Y=0.0017, Z=0.0190) m
+     区域      = Interface
+     最近管道  = #4 (X=0.1453 m)
+     距管心    = 0.0048 m (= 0.28 × D)
+     X 方向偏移 = 0.0048 m (relative to pipe #4)
+     靠近边界  = false
+     靠近界面  = true
+     靠近管壁  = true
+     ★ 困难叠加 = Near pipe + Near interface (Z=H)
+
+=== 加密点诊断 ===
+  管壁加密点: min=275.87, max=306.79, mean=289.64 K
+  边界加密点: min=279.63, max=329.09, mean=295.78 K
+  内部加密点: min=277.34, max=331.55, mean=299.78 K
+
+评估完成（epoch = 3000）
+Elapsed time is 38.495670 seconds.
+程序运行完成！
+>> save_cmdwin_to_txt
+已保存命令窗口内容到：输出记录.txt
+>> plot_physics_metrics_final
+已保存 Physics_Metrics_Evolution.png
+
+=== Physical Metrics Evolution Summary ===
+Metric                    Ep1       Ep1000        EpEnd
+L_sym                  0.9520       0.0901       0.0800
+L_intf                 2.1599       1.6258       1.3843
+T_mean_L             303.8597     300.3765     300.3351
+L_pipe_data            0.8945       0.3707       0.3200
+L_outer_data           0.6699       0.2099       0.1878
+T_L_ref                300.33
+>> plot_total_loss_curve
+已保存：
+  Fig_Total_Loss_Curve.png  (300 DPI 位图)
+  Fig_Total_Loss_Curve.pdf  (矢量图)
+  Fig_Total_Loss_Curve.fig  (MATLAB 源文件)
+>> save_cmdwin_to_txt
