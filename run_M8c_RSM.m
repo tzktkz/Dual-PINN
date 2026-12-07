@@ -16,7 +16,7 @@
 % ★ 依赖：hausenBC.m（与本脚本同文件夹，PINN_Hausen_D 目录即可）。纯案头
 %   计算，无需 FEM、无需网络快照，秒级完成。
 %
-% 输出：M8C_FIT / M8C_ROW / M8C_BLIND 标记行（贴回给我填答复信）+
+% 输出：M8C_FIT / M8C_ROW / M8C_BLIND 标记行（可直接引用）+
 %   M8c_RSM.mat。
 %
 % 用法: run_M8c_RSM
@@ -114,7 +114,7 @@ fprintf('  FEM 界面（同两构型）: 340.19 vs 360.24 K,  差 = +20.05 K\n')
 fprintf('M8C_BLIND|dT1D=%+.2e|dFEM=+20.05\n', t_off - t_tr);
 
 save('M8c_RSM.mat', 'DoE', 'T_doe', 'c', 'R2', 'res', 'e_loo', 'EVAL', 'dev_rsm', 'dev_1d');
-fprintf('\n已保存 M8c_RSM.mat。请把 M8C_FIT / M8C_ROW / M8C_SUM / M8C_BLIND 行贴回。\n');
+fprintf('\n已保存 M8c_RSM.mat。\n');
 
 %% ===== 局部函数：1D 界面温度（与 run_zeroshot_timing 第 239–253 行一致）=====
 function b_coef = local_T1D(n, D, W, L, H, k_plate, k_block, Q_heat, ...

@@ -148,7 +148,7 @@ fprintf('AUDIT_K L_flux_Wm2 dual=%.2f dd=%.2f\n', ...
 
 save('Audit_M8a_physics_residuals.mat', 'd_du', 'd_dd');
 fprintf('\n已保存 Audit_M8a_physics_residuals.mat\n');
-fprintf('把本段屏幕输出贴给我，我回填答复信 Table R6（M8）与 Table R7（R2-2）。\n');
+fprintf('物理残差审计完成，数字块如上。\n');
 end
 
 % ==========================================================================

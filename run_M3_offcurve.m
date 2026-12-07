@@ -17,7 +17,7 @@
 %   18 维基线快照（mean 4.18 / median 2.91 / max 24.50 K；如跑过 M1 消融，
 %   请先与 baseline_A_full_backup 核对恢复）。
 %
-% 输出：命令窗口打印 M3_ROW 标记行（贴回给我填答复信 Table/段落），
+% 输出：命令窗口打印 M3_ROW 标记行（可直接引用），
 %   并保存 M3_offcurve_n5_D013.mat（全场 T_fem/T_pinn/err 与分区索引）。
 %
 % 用法: run_M3_offcurve
@@ -196,7 +196,7 @@ for ic = 1:n_cases
     fprintf('  T_max: FEM=%.4f K, PINN=%.4f K, Δ=%+.4f K\n', ...
         max(T_fem), max(T_pinn), max(T_pinn)-max(T_fem));
 
-    %% ----- M3_ROW 标记行（贴回填表用） -----
+    %% ----- M3_ROW 标记行 -----
     fprintf(['\nM3_ROW|%s|n=%d|D=%.4f|nodes=%d|elems=%d|' ...
         'err_overall=%.4f|median=%.4f|max=%.4f|int_L=%.4f|pipe=%.4f|' ...
         'ext_L=%.4f|intf=%.4f|ext_U=%.4f|int_U=%.4f|' ...
@@ -217,4 +217,4 @@ for ic = 1:n_cases
 end
 
 fprintf('\n=== 参照：6 个在曲线上未见几何的平均整体误差为 6.15 K（Table R6 口径） ===\n');
-fprintf('=== 完成。请把 M3_ROW 行贴回。 ===\n');
+fprintf('=== 完成。 ===\n');

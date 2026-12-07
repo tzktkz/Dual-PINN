@@ -113,7 +113,7 @@ case 2  % ---- 评估 + zero-shot ----
         txt = evalc(sprintf('run(''%s'')', EVAL_SCRIPT));
         load('_M1_driver_state.mat');
         tok = regexp(txt, '整体:\s*mean=([\d.]+),\s*median=([\d.]+),\s*max=([\d.]+)', 'tokens', 'once');
-        assert(~isempty(tok), 'M1: 无法从 evaluate 输出解析整体误差，请把输出贴给我。');
+        assert(~isempty(tok), 'M1: 无法从 evaluate 输出解析整体误差。');
         tr = struct('mean', str2double(tok{1}), 'median', str2double(tok{2}), 'max', str2double(tok{3}));
         save('_M1_driver_state.mat', 'configs', 'k', 'tag', 'snap', 'CFG', 'tr', 'EVAL_SCRIPT', 'ZEROSHOOT_SCRIPT');
         % -- 6 几何 zero-shot（若脚本含 clear 会清本工作区，tr 已入状态文件） --
@@ -147,7 +147,7 @@ case 3  % ---- 汇总 Table R1 ----
     T = cell2table(rows, 'VariableNames', {'Config','TrainMAE_K','ZeroShot_mean6_K','ZeroShot_worst6_K'});
     disp(T);
     writetable(T, 'TableR1_M1_ablation.csv');
-    % Markdown（答复信/手稿直接粘贴）
+    % Markdown（可直接引用）
     fid = fopen('TableR1_M1_ablation.md','w');
     fprintf(fid, '| Config | Pipe anchors (L19) | External anchors (L20) | Upper weak anchors + interface source | Train MAE (K) | Unseen-geometry mean (K) | Unseen-geometry worst (K) |\n');
     fprintf(fid, '|---|---|---|---|---|---|---|\n');
@@ -161,7 +161,7 @@ case 3  % ---- 汇总 Table R1 ----
     fclose(fid);
     save('TableR1_M1_ablation.mat', 'T', 'rows');
     fprintf('已写出 TableR1_M1_ablation.csv / .md / .mat\n');
-    fprintf('把命令窗口这张表贴给我，我回填答复信 M1（Table R1）与 R2-1 的 which shows 数字。\n');
+    fprintf('消融汇总表如上。\n');
 
 otherwise
     error('phase 取 0/1/2/3。');

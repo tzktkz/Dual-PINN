@@ -1,7 +1,7 @@
 %% plot_FigureA1_thermal_resistance.m
 % =========================================================================
 % Figure A1（手稿 Appendix A）：热阻网络与等效汇温
-% （EGY-D-26-27210 大修；与答复信 v5 起所用 Figure_A1_热阻网络图 一致）
+% （EGY-D-26-27210 大修）
 %
 %   (a) physical model：上板（发热，k_block）/ 下板基板（k_plate，n 根水管），
 %       顶面与底面自然对流汇 T_air，管内水汇 T_cool；

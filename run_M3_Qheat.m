@@ -20,7 +20,7 @@
 %   calc_theta_L/build_features_lower/build_features_upper/predict_T_L/
 %   predict_T_U），Snapshot_Epoch3000.mat 必须为 18 维基线快照。
 %
-% 输出：M3_ROW 标记行（贴回填表）+ M3_Qheat_080.mat / M3_Qheat_120.mat。
+% 输出：M3_ROW 标记行（可直接引用）+ M3_Qheat_080.mat / M3_Qheat_120.mat。
 %
 % 用法: run_M3_Qheat
 
@@ -216,4 +216,4 @@ for ic = 1:n_cases
 end
 
 fprintf('\n=== 参照：基线 Q（500 W）训练几何误差 mean=4.18 / median=2.91 / max=24.50 K ===\n');
-fprintf('=== 完成。请把两行 M3_ROW 贴回。 ===\n');
+fprintf('=== 完成。 ===\n');

@@ -1,15 +1,14 @@
 function run_M8a_datadriven(phase)
 % run_M8a_datadriven — R1-M8(a) 纯数据驱动网络对照实验驱动脚本
-% 评审原文："(a) a purely data-driven network …"（M8 比较代理模型备选）
-% 答复信承诺：same architecture, supervised only by the FEM anchors of the
+% 协议：same architecture, supervised only by the FEM anchors of the
 %   same geometries, no physics terms
 %
 % 用法：
 %   run_M8a_datadriven(1)   % 训练（仅 3 项 FEM 锚点损失，无二阶导，预计
 %                         %   明显快于双网络的 ~51 min）+ 训练几何评估
-%   run_M8a_datadriven(2)   % 汇总训练几何结果（为 Table R6 第一行取数）
+%   run_M8a_datadriven(2)   % 汇总训练几何结果
 %   run_M8a_datadriven(3)   % 打补丁生成 zero-shot 脚本副本并跑 6 几何泛化
-%                         %   （为 Table R6 第 2–7 行取数，约 2–3 min FEM）
+%                         %   （约 2–3 min FEM）
 %
 % ★ 前置依赖（2 个新文件放本目录，原有脚本零改动）：
 %   1) train_datadriven_v1.m  — 数据驱动训练函数（43 参签名与双网络版一致；
@@ -142,12 +141,11 @@ switch phase
         end
     end
 
-    fprintf(['\n把本段输出贴给我，我回填答复信 Table R6 第一行。\n' ...
-             '然后跑 run_M8a_datadriven(3) 取 6 个新几何的泛化行。\n']);
+    fprintf('\n训练几何评估完成。然后跑 run_M8a_datadriven(3) 取 6 个新几何的泛化行。\n');
 
 % ======================================================================
   case 3
-    % --- zero-shot 泛化：数据驱动快照 × 6 新几何（Table R6 第 2–7 行） ---
+    % --- zero-shot 泛化：数据驱动快照 × 6 新几何 ---
     snap_dd = fullfile(ROOT, sprintf('Snapshot_M8a_%s_Epoch3000.mat', TAG));
     assert(exist(snap_dd,'file')==2, '缺少 %s（先跑 phase 1）', snap_dd);
     assert(exist(SRC_ZS,'file')==2, '缺少 %s', SRC_ZS);
@@ -175,8 +173,7 @@ switch phase
         rethrow(ME);
     end
     diary off;
-    fprintf(['\nzero-shot 完成。把 log_M8a_zeroshot.txt 的汇总表贴给我，\n' ...
-             '我连同 phase 2 的训练几何行一起回填 Table R6。\n']);
+    fprintf('\nzero-shot 完成。汇总表见 log_M8a_zeroshot.txt。\n');
 end
 end
 

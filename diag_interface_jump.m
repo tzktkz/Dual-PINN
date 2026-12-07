@@ -128,7 +128,7 @@ exportgraphics(fig, 'Diag_intf_jump.png', 'Resolution', 300);
 fprintf('\n已保存 Diag_intf_jump.png\n');
 
 save('Diag_intf_jump.mat', 'R');
-fprintf('已保存 Diag_intf_jump.mat\n把屏幕统计输出贴给我，我据分布证据定 Table R7 该行措辞。\n');
+fprintf('已保存 Diag_intf_jump.mat\n界面温差统计如上。\n');
 end
 
 % ==========================================================================

@@ -22,8 +22,8 @@ function compute_Spearman_M5()
 %   首次决策时所见的代理值；如需末次口径改 USE_LAST_OCCURRENCE = true。
 %
 % 输出：
-%   命令窗口        可直接抄入答复信（M5 / R2-1）的数字块
-%   Spearman_M5_Objective.png/.fig   散点图（答复信 Figure R3 候选）
+%   命令窗口        结果数字块（可直接引用）
+%   Spearman_M5_Objective.png/.fig   散点图
 %   Spearman_M5_results.mat          全部配对数据与统计量
 %
 % 依赖：Statistics and Machine Learning Toolbox（corr/tiedrank）；
@@ -103,8 +103,8 @@ disIdx   = find(~agree);
 
 dObj = abs(objP_opt - objF_opt);
 
-%% ---- 5. 打印答复信用数字块 ----------------------------------------------
-fprintf('\n================  M5 Spearman 结果（抄入答复信）  ================\n');
+%% ---- 5. 打印结果数字块 ---------------------------------------------------
+fprintf('\n================  M5 Spearman 结果  ================\n');
 fprintf('优化队列（校正后 Dual-PINN vs FEM，%d 个相同设计点）:\n', numel(common));
 fprintf('  Spearman rho(目标值 |Tmax-T*|) = %.4f  (p = %.2e)\n', rhoOpt, pOpt);
 fprintf('  Spearman rho(T_max 本身)       = %.4f  (p = %.2e)\n', rhoOptT, pOptT);
@@ -124,11 +124,11 @@ fprintf('  Spearman rho(目标值) = %.4f  (p = %.4f)\n', rhoGeo, pGeo);
 fprintf('合并队列（%d 对）:  rho = %.4f  (p = %.2e)\n', ...
     nG+numel(common), rhoAll, pAll);
 fprintf('==============================================================\n');
-fprintf('建议答复信口径：主报优化队列 rho=%.3f (n=%d)，几何队列 rho=%.3f (n=%d) 佐证；\n', ...
+fprintf('报告口径：主报优化队列 rho=%.3f (n=%d)，几何队列 rho=%.3f (n=%d) 佐证；\n', ...
     rhoOpt, numel(common), rhoGeo, nG);
 fprintf('合并值受队列间均值差异抬升，仅作次要参考。\n\n');
 
-%% ---- 6. 散点图（答复信 Figure R3 候选） ---------------------------------
+%% ---- 6. 散点图 ---------------------------------------------------
 fig = figure('Color','w','Position',[100 100 560 520]); hold on
 limMax = 1.05*max([objF_opt; objP_opt; objF_geo; objP_geo]);
 plot([0 limMax], [0 limMax], '--', 'Color', [0.55 0.55 0.55], 'LineWidth', 1, ...

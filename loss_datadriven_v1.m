@@ -20,10 +20,10 @@ function [loss, grad_L, grad_U, diag] = loss_datadriven_v1(...
     XYZ_ext_U_mX, ...
     T_pipe_pseudo_dl, T_ext_pseudo_dl, n_ext_orig)
 % loss_datadriven_v1 — R1-M8(a) 纯数据驱动对照损失
-% 答复信承诺："(a) a purely data-driven network (same architecture, supervised
-%   only by the FEM anchors of the same geometries, no physics terms)"
+% 协议：a purely data-driven network (same architecture, supervised
+%   only by the FEM anchors of the same geometries, no physics terms)
 %
-% 协议（与双网络基线逐项对齐，可写进答复信）：
+% 协议（与双网络基线逐项对齐）：
 %   保留 —— 标签均为 Hausen FEM 温度的 3 项监督损失，权重与 ramp 调度不变：
 %     · L19  L_pipe_data   管壁沿程 8 站位锚点（λ: 600→2000）
 %     · L20  L_outer_data  外表面锚点（λ: 1500→5000）
