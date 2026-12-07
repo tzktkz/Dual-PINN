@@ -6,7 +6,9 @@ for mesh density (mesh-independence series):
 
   CHT_SOLID_Hausen.inp        ~44,800 nodes /  21,760 elements
   CHT_SOLID_Hausen_M2.inp    ~172,800 nodes /  84,480 elements
-  CHT_SOLID_Hausen_M3.inp    ~337,400 nodes / 168,960 elements
+  CHT_SOLID_Hausen_M3.zip    ~337,400 nodes / 168,960 elements
+      (M3 deck, zipped: the raw .inp exceeds GitHub's 25 MB web-upload
+       limit; unzip to obtain CHT_SOLID_Hausen_M3.inp before use)
 
 Analysis: steady-state heat transfer (*HEAT TRANSFER), 8-node linear
 continuum elements (DC3D8).
